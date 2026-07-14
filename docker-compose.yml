@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+
+  backend:
+    build: ./backend
+    container_name: rk2_backend
+
+    ports:
+      - "8000:8000"
+
+  fronted:
+    build: ./fronted
+    container_name: rk2_frontend
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      - backend
